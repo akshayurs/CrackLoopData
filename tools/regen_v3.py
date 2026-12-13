@@ -341,6 +341,7 @@ def add_aux(index, files):
         for s in q.get("solutions", []):
             if s.get("file"):
                 refs.add(s["file"])
+            refs.update(v for v in (s.get("files") or {}).values() if v)
     missing = 0
     for rel_ in sorted(refs):
         fp = os.path.join(CONTENT, rel_)
